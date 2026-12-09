@@ -1,0 +1,86 @@
+
+@import "tailwindcss";
+
+/* ==============================
+   INVENTARIS UKM - GLOBAL DESIGN
+================================ */
+
+:root {
+  --background: #f5f7f6;
+  --foreground: #172b25;
+  --primary: #087a57;
+  --primary-dark: #075c43;
+  --surface: #ffffff;
+  --muted: #718078;
+  --border: #e5ece8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Seleksi teks */
+::selection {
+  background: #b9ead5;
+  color: #075c43;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8c9c0;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #087a57;
+}
+
+/* Input dan tombol */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Gambar */
+img {
+  max-width: 100%;
+}
+
+/* Transisi */
+a,
+button {
+  transition: all 0.2s ease;
+}

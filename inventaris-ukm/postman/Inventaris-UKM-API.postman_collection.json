@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Inventaris UKM API - Modul 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    {
+      "name": "1. GET semua barang (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/barang" }
+    },
+    {
+      "name": "2. GET cari kaos (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/barang?cari=kaos" }
+    },
+    {
+      "name": "3. POST tambah barang (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama\":\"Stiker UKM\",\"kategori\":\"Merchandise\",\"jumlah\":100,\"harga\":5000}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/barang"
+      }
+    },
+    {
+      "name": "4. POST input kosong (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama\":\"\",\"harga\":0}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/barang"
+      }
+    },
+    {
+      "name": "5. GET detail ID 1 (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/barang/1" }
+    },
+    {
+      "name": "6. PATCH ubah jumlah dan harga ID 1 (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jumlah\":25,\"harga\":80000}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/barang/1"
+      }
+    },
+    {
+      "name": "7. PATCH jumlah negatif (400)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jumlah\":-5}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/barang/1"
+      }
+    },
+    {
+      "name": "8. PATCH ID fiktif (404)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"tersedia\":false}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/barang/999"
+      }
+    },
+    {
+      "name": "9. DELETE ID 3 (200)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/barang/3" }
+    },
+    {
+      "name": "10. DELETE ID 999 (404)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/barang/999" }
+    }
+  ]
+}
